@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseURL}}/reports/resolution-time"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));\r
+
+      pm.test(\"Under 500 ms\", () => pm.expect(pm.response.responseTime).to.be.below(500));\r
+
+      pm.test(\"Report is not empty\", () => pm.expect(pm.response.json().length).to.be.above(0));\r
+
+      pm.test(\"Every Category has Average Hours\", () => {\r
+
+      \    pm.response.json().forEach(t => pm.expect(t).to.have.property(\"avg_hours\"));\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Report has no negative times\", () => {\r
+
+      \    pm.response.json().forEach(t => pm.expect(t.avg_hours).to.have.at.least(0));\r
+
+      });"
+    language: text/javascript
+order: 5000

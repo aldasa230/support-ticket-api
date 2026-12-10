@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseURL}}/health"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));\r
+
+      pm.test(\"Under 500 ms\", () => pm.expect(pm.response.responseTime).to.be.below(500));\r
+
+      pm.test(\"Health check is ok\", () => pm.expect(pm.response.json().status).to.be.eql(\"ok\"));"
+    language: text/javascript
+order: 1000
